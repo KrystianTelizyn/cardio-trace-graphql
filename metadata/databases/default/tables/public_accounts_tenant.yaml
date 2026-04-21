@@ -1,0 +1,31 @@
+table:
+  name: accounts_tenant
+  schema: public
+array_relationships:
+  - name: user
+    using:
+      foreign_key_constraint_on:
+        column: tenant_id
+        table:
+          name: accounts_user
+          schema: public
+select_permissions:
+  - role: doctor
+    permission:
+      columns:
+        - auth0_organization_id
+        - name
+      filter:
+        auth0_organization_id:
+          _eq: X-Hasura-Org-Id
+    comment: ""
+  - role: patient
+    permission:
+      columns:
+        - auth0_organization_id
+        - id
+        - name
+      filter:
+        auth0_organization_id:
+          _eq: X-Hasura-Org-Id
+    comment: ""

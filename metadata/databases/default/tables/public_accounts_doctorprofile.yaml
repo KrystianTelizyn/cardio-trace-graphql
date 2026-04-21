@@ -1,0 +1,23 @@
+table:
+  name: accounts_doctorprofile
+  schema: public
+object_relationships:
+  - name: user
+    using:
+      foreign_key_constraint_on: user_id
+select_permissions:
+  - role: doctor
+    permission:
+      columns:
+        - id
+        - user_id
+        - license_number
+        - name
+        - specialization
+        - surname
+      filter:
+        user:
+          tenant:
+            auth0_organization_id:
+              _eq: X-Hasura-Org-Id
+    comment: ""

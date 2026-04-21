@@ -1,0 +1,39 @@
+table:
+  name: accounts_patientprofile
+  schema: public
+object_relationships:
+  - name: user
+    using:
+      foreign_key_constraint_on: user_id
+select_permissions:
+  - role: doctor
+    permission:
+      columns:
+        - id
+        - user_id
+        - gender
+        - medical_id
+        - name
+        - surname
+        - dob
+      filter:
+        user:
+          tenant:
+            auth0_organization_id:
+              _eq: X-Hasura-Org-Id
+    comment: ""
+  - role: patient
+    permission:
+      columns:
+        - id
+        - user_id
+        - gender
+        - medical_id
+        - name
+        - surname
+        - dob
+      filter:
+        user:
+          auth0_user_id:
+            _eq: X-Hasura-User-Id
+    comment: ""

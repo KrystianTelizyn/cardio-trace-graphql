@@ -1,0 +1,4 @@
+- "!include public_accounts_doctorprofile.yaml"
+- "!include public_accounts_patientprofile.yaml"
+- "!include public_accounts_tenant.yaml"
+- "!include public_accounts_user.yaml"
